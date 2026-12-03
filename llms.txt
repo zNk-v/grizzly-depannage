@@ -25,7 +25,42 @@
 - Grizzly Dépannage n’intervient pas sur l’autoroute A6 : la loi y réserve le dépannage aux dépanneurs agréés (borne orange ou 112).
 
 ## Communes desservies (distance depuis Ris-Orangis)
-Grigny (91350, 1,5 km), Soisy-sur-Seine (91450, 2,8 km), Évry-Courcouronnes (91000, 3,3 km), Viry-Châtillon (91170, 3,4 km), Draveil (91210, 3,5 km), Fleury-Mérogis (91700, 4,2 km), Morsang-sur-Orge (91390, 4,7 km), Juvisy-sur-Orge (91260, 4,8 km), Bondoufle (91070, 5,2 km), Savigny-sur-Orge (91600, 5,4 km), Vigneux-sur-Seine (91270, 5,4 km), Étiolles (91450, 5,4 km), Lisses (91090, 5,6 km), Athis-Mons (91200, 6,4 km), Saint-Germain-lès-Corbeil (91250, 6,5 km), Montgeron (91230, 6,5 km), Corbeil-Essonnes (91100, 6,7 km), Sainte-Geneviève-des-Bois (91700, 7,0 km), Tigery (91250, 7,0 km), Saint-Pierre-du-Perray (91280, 7,5 km), Villabé (91100, 7,7 km), Saint-Michel-sur-Orge (91240, 7,8 km), Brunoy (91800, 8,3 km), Villeneuve-Saint-Georges (94190, 9,0 km), Yerres (91330, 9,1 km), Brétigny-sur-Orge (91220, 9,2 km), Longjumeau (91160, 9,7 km), Mennecy (91540, 9,8 km), Orly (94310, 10,0 km), Lieusaint (77127, 10,3 km), Combs-la-Ville (77380, 11,1 km), Le Coudray-Montceaux (91830, 11,7 km), Massy (91300, 13,5 km), Arpajon (91290, 14,1 km), Savigny-le-Temple (77176, 14,6 km), Melun (77000, 22,1 km)
+- [Grigny (91350)](https://grizzlydepannage.com/depannage-grigny.html) : 1,5 km à l’ouest
+- [Soisy-sur-Seine (91450)](https://grizzlydepannage.com/depannage-soisy-sur-seine.html) : 2,8 km à l’est
+- [Évry-Courcouronnes (91000)](https://grizzlydepannage.com/depannage-evry-courcouronnes.html) : 3,3 km au sud-est
+- [Viry-Châtillon (91170)](https://grizzlydepannage.com/depannage-viry-chatillon.html) : 3,4 km au nord-ouest
+- [Draveil (91210)](https://grizzlydepannage.com/depannage-draveil.html) : 3,5 km au nord
+- [Fleury-Mérogis (91700)](https://grizzlydepannage.com/depannage-fleury-merogis.html) : 4,2 km au sud-ouest
+- [Morsang-sur-Orge (91390)](https://grizzlydepannage.com/depannage-morsang-sur-orge.html) : 4,7 km à l’ouest
+- [Juvisy-sur-Orge (91260)](https://grizzlydepannage.com/depannage-juvisy-sur-orge.html) : 4,8 km au nord-ouest
+- [Bondoufle (91070)](https://grizzlydepannage.com/depannage-bondoufle.html) : 5,2 km au sud-ouest
+- [Savigny-sur-Orge (91600)](https://grizzlydepannage.com/depannage-savigny-sur-orge.html) : 5,4 km au nord-ouest
+- [Vigneux-sur-Seine (91270)](https://grizzlydepannage.com/depannage-vigneux-sur-seine.html) : 5,4 km au nord
+- Étiolles (91450) : 5,4 km au sud-est
+- [Lisses (91090)](https://grizzlydepannage.com/depannage-lisses.html) : 5,6 km au sud
+- [Athis-Mons (91200)](https://grizzlydepannage.com/depannage-athis-mons.html) : 6,4 km au nord
+- [Saint-Germain-lès-Corbeil (91250)](https://grizzlydepannage.com/depannage-saint-germain-les-corbeil.html) : 6,5 km au sud-est
+- [Montgeron (91230)](https://grizzlydepannage.com/depannage-montgeron.html) : 6,5 km au nord-est
+- [Corbeil-Essonnes (91100)](https://grizzlydepannage.com/depannage-corbeil-essonnes.html) : 6,7 km au sud-est
+- [Sainte-Geneviève-des-Bois (91700)](https://grizzlydepannage.com/depannage-sainte-genevieve-des-bois.html) : 7,0 km à l’ouest
+- Tigery (91250) : 7,0 km à l’est
+- Saint-Pierre-du-Perray (91280) : 7,5 km au sud-est
+- Villabé (91100) : 7,7 km au sud
+- [Saint-Michel-sur-Orge (91240)](https://grizzlydepannage.com/depannage-saint-michel-sur-orge.html) : 7,8 km à l’ouest
+- Brunoy (91800) : 8,3 km au nord-est
+- Villeneuve-Saint-Georges (94190) : 9,0 km au nord
+- Yerres (91330) : 9,1 km au nord-est
+- [Brétigny-sur-Orge (91220)](https://grizzlydepannage.com/depannage-bretigny-sur-orge.html) : 9,2 km au sud-ouest
+- Longjumeau (91160) : 9,7 km au nord-ouest
+- [Mennecy (91540)](https://grizzlydepannage.com/depannage-mennecy.html) : 9,8 km au sud
+- Orly (94310) : 10,0 km au nord
+- Lieusaint (77127) : 10,3 km à l’est
+- Combs-la-Ville (77380) : 11,1 km à l’est
+- Le Coudray-Montceaux (91830) : 11,7 km au sud-est
+- Massy (91300) : 13,5 km au nord-ouest
+- Arpajon (91290) : 14,1 km au sud-ouest
+- Savigny-le-Temple (77176) : 14,6 km au sud-est
+- Melun (77000) : 22,1 km au sud-est
 
 ## Questions fréquentes
 - **L’enlèvement d’épave est-il gratuit ?** Oui, pour un véhicule complet, accessible au camion et accompagné de ses papiers. Le véhicule part chez notre partenaire, centre VHU agréé PR 9100012D, qui établit le certificat de destruction.
@@ -35,3 +70,5 @@ Grigny (91350, 1,5 km), Soisy-sur-Seine (91450, 2,8 km), Évry-Courcouronnes (91
 - **Dans quelles villes intervenez-vous ?** À Ris-Orangis et dans un rayon de 25 km : Évry-Courcouronnes, Grigny, Viry-Châtillon, Juvisy-sur-Orge, Draveil, Corbeil-Essonnes, Savigny-sur-Orge, Athis-Mons, Sainte-Geneviève-des-Bois, Brétigny-sur-Orge, Montgeron, Mennecy et les communes voisines.
 - **Intervenez-vous sur l’autoroute A6 ?** Non. Sur autoroute, seul le dépanneur agréé du secteur peut intervenir : appelez depuis une borne orange ou le 112. Une fois le véhicule sorti de l’autoroute, on le transporte jusqu’à votre garage.
 - **Mon assurance peut-elle prendre en charge le dépannage ?** Souvent, oui. Si votre contrat inclut une assistance, appelez-la d’abord car certains contrats imposent leur dépanneur. Sinon, on vous remet une facture détaillée à transmettre à votre assureur.
+
+Dernière mise à jour : 2026-12-03

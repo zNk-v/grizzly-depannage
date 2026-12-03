@@ -513,3 +513,11 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
 }
 .burger{flex:none}
 @media (max-width:359px){.hdr .brand>span{display:none}}
+.tbl-wrap{overflow-x:auto;border-radius:var(--radius);border:1px solid var(--paper-2);background:#fff}
+.tbl{width:100%;border-collapse:collapse;color:var(--ink);font-size:.96rem}
+.tbl th,.tbl td{padding:12px 16px;text-align:left;border-bottom:1px solid var(--paper-2);white-space:nowrap}
+.tbl thead th{background:var(--ink);color:#fff;font-weight:600}
+.tbl tbody th{font-weight:600}
+.tbl tbody tr:last-child th,.tbl tbody tr:last-child td{border-bottom:0}
+.tbl a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--y);text-decoration-thickness:2px;text-underline-offset:3px}
+@media (max-width:560px){.tbl{font-size:.88rem}.tbl th,.tbl td{padding:10px 10px}}

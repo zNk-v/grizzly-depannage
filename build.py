@@ -411,8 +411,8 @@ def home():
   {photo(i, g)}
   <figcaption><div><b>{g[0]}</b><span>{g[1]}</span></div><span class="idx">{i+1:02d}</span></figcaption></figure>''' for i, g in enumerate(GALLERY))
     ring = "ÉPAVE GRATUITE · DÉPANNAGE 24H/24 · RIS-ORANGIS · 25 KM · "
-    return head("Enlèvement d’épave gratuit et dépannage à Ris-Orangis | Grizzly Dépannage",
-                "Épaviste et dépanneur à Ris-Orangis (91) : enlèvement d’épave gratuit avec un centre VHU agréé partenaire, certificat de destruction, dépannage et remorquage 24h/24 dans un rayon de 25 km. 06 07 94 57 98.",
+    return head("Épaviste et dépanneur 24h/24 à Ris-Orangis (91) | Grizzly",
+                "Épaviste et dépanneur à Ris-Orangis (91) : épave enlevée gratuitement, centre VHU agréé partenaire, dépannage et remorquage 24h/24 à 25 km. 06 07 94 57 98.",
                 "index.html", ld, og_title="Grizzly Dépannage · Enlèvement d’épave gratuit et dépannage à Ris-Orangis") + header() + f'''
 <main id="main">
 <section class="hero">
@@ -624,14 +624,22 @@ def town_page(t):
     faq = [(f"Intervenez-vous à {t['n']} la nuit et le week-end ?", f"Oui. {t['n']} se trouve à {kmf(t['km'])} km de notre base de Ris-Orangis. Le téléphone répond 24h/24 et 7j/7, jours fériés compris."),
            (f"Combien coûte un dépannage à {t['n']} ?", f"Le prix dépend de l’heure, de la panne et de la destination du véhicule. On vous l’annonce au téléphone avant de partir pour {t['n']}, sans engagement."),
            (f"Enlevez-vous les épaves à {t['n']} ?", f"Oui. L’enlèvement d’épave est gratuit à {t['n']} pour un véhicule complet avec ses papiers. Il part chez notre partenaire, centre VHU agréé {VHU_PR}, qui établit le certificat de destruction.")]
-    faq = [faq[2], faq[0], faq[1]]
+    faq = [faq[2], faq[0], faq[1],
+           (f"Quels papiers préparer pour faire enlever une épave à {t['n']} ?", "La carte grise barrée avec la mention « Vendu le … pour destruction », datée et signée, un certificat de situation administrative (non-gage) de moins de 15 jours et la pièce d’identité du titulaire de la carte grise."),
+           (f"Pouvez-vous emmener ma voiture de {t['n']} vers un garage d’une autre commune ?", f"Oui. On charge le véhicule sur plateau à {t['n']} et on le dépose au garage, en concession ou à votre domicile, dans l’Essonne comme au-delà. Le prix est annoncé avant le départ.")]
     ld = [{"@context": "https://schema.org", "@type": "Service", "name": f"Dépannage et remorquage à {t['n']}", "serviceType": "Dépannage automobile et remorquage",
            "url": DOMAIN + path, "provider": {"@id": BIZ_ID, "@type": "AutomotiveBusiness", "name": NAME, "telephone": TEL_E164},
            "areaServed": {"@type": "City", "name": t["n"], "address": {"@type": "PostalAddress", "postalCode": t["cp"], "addressLocality": t["n"], "addressCountry": "FR"}}},
           crumbs_ld([("Accueil", ""), ("Zone d’intervention", "zone-intervention.html"), (f"Dépannage {t['n']}", path)]), faq_ld(faq)]
     svc = "".join(f'<a class="other rv" style="--i:{i}" href="{s["slug"]}.html"><span class="ico">{ic(s["icon"])}</span><b>{s["name"]} à {t["n"]}</b></a>' for i, s in enumerate(SERVICES))
-    nl = "".join((f'<li><a href="{x["url"]}">{x["n"]}</a></li>' if x["page"] else f'<li><span>{x["n"]}</span></li>') for x in near)
-    return head(f"Épaviste et dépanneur {t['n']} ({t['cp']}) | Grizzly Dépannage",
+    def gap(x): return kmf(round(math.hypot(x["x"] - t["x"], x["y"] - t["y"]), 1))
+    nl = "".join((f'<li><a href="{x["url"]}">{x["n"]} · {gap(x)} km</a></li>' if x["page"] else f'<li><span>{x["n"]} · {gap(x)} km</span></li>') for x in near)
+    docs = "".join(f'<li class="rv" style="--i:{i}">{ic("check")}<span>{esc(x)}</span></li>' for i, x in enumerate(SVC["enlevement-epave"]["items"]))
+    if "A6" in t["axes"]:
+        faq.append((f"Ma voiture est en panne sur l’A6 près de {t['n']}, pouvez-vous venir ?", f"Non. Sur l’autoroute, seul le dépanneur agréé du secteur peut intervenir : appelez depuis une borne orange ou le 112. Une fois le véhicule sorti de l’autoroute, on peut le reprendre et le transporter jusqu’à votre garage ou à {t['n']}."))
+    title = f"Épaviste et dépanneur {t['n']} ({t['cp']}) | Grizzly Dépannage"
+    if len(title) > 65: title = f"Épaviste et dépanneur {t['n']} ({t['cp']}) | Grizzly"
+    return head(title,
                 f"Enlèvement d’épave gratuit et dépannage à {t['n']} ({t['cp']}), à {kmf(t['km'])} km de Ris-Orangis. Centre VHU agréé partenaire, certificat de destruction. 24h/24. {TEL}.",
                 path, ld) + header("zone") + f'''
 <main id="main">
@@ -652,6 +660,19 @@ def town_page(t):
     <div class="kpi rv rv-r" style="--i:3">{ic("shield")}<div><b>Épave gratuite, centre VHU agréé</b><span>Partenaire agréé {VHU_PR}</span></div></div>
    </div>
   </div>
+ </div>
+</section>
+<section class="sec on-paper" aria-labelledby="t-bref">
+ <div class="wrap split">
+  <div class="prose rv">
+   <h2 class="h-m" id="t-bref" style="margin-bottom:24px;color:var(--ink)">En bref : épave et dépannage à {t["n"]}</h2>
+   <p><strong>{NAME} enlève gratuitement les épaves à {t["n"]} ({t["cp"]})</strong> et dépanne les véhicules en panne ou accidentés 24h/24 et 7j/7. Notre base de Ris-Orangis se trouve à {kmf(t["km"])} km {t["dir"]}, ce qui place {t["n"]} dans notre zone d’intervention de 25 km.</p>
+   <p>L’épave part chez notre partenaire, centre VHU agréé par la préfecture sous le numéro {VHU_PR}. Le centre la dépollue, la recycle et établit le certificat de destruction, qui vous libère du véhicule et de son assurance.</p>
+   <p><strong>1. Vous appelez le {TEL}.</strong> Adresse à {t["n"]}, véhicule, situation.</p>
+   <p><strong>2. On vous annonce le prix et l’heure d’arrivée.</strong> Vous décidez, sans engagement.</p>
+   <p><strong>3. On intervient.</strong> Sur place quand c’est possible, sinon sur plateau vers le garage ou le centre VHU.</p>
+  </div>
+  <div><h2 class="h-m rv" style="margin-bottom:24px">Documents pour une épave</h2><ul class="list-check">{docs}</ul></div>
  </div>
 </section>
 <section class="sec" style="background:var(--ink-2)">
@@ -693,6 +714,16 @@ def zone_page():
 <section class="sec" style="background:var(--ink-2)">
  <div class="wrap zone">{radar_block()}<div>{towns_bands()}</div></div>
 </section>
+<section class="sec on-paper" aria-labelledby="t-table">
+ <div class="wrap">
+  <h2 class="h-m rv" id="t-table" style="margin-bottom:14px;color:var(--ink)">Communes desservies et distances</h2>
+  <p class="prose rv" style="margin-bottom:24px">Distances à vol d’oiseau depuis notre base de Ris-Orangis (91130). Sur toutes ces communes : enlèvement d’épave gratuit, dépannage, remorquage et sortie de fourrière, 24h/24 et 7j/7.</p>
+  <div class="tbl-wrap rv"><table class="tbl">
+   <thead><tr><th scope="col">Commune</th><th scope="col">Code postal</th><th scope="col">Distance</th><th scope="col">Direction</th></tr></thead>
+   <tbody>{"".join(f'<tr><th scope="row">' + (f'<a href="{t["url"]}">{t["n"]}</a>' if t["page"] else t["n"]) + f'</th><td>{t["cp"]}</td><td>{kmf(t["km"])} km</td><td>{t["dir"]}</td></tr>' for t in TOWNS)}</tbody>
+  </table></div>
+ </div>
+</section>
 </main>
 ''' + footer()
 
@@ -727,7 +758,7 @@ def page_404():
 # ---------------------------------------------------------------- fichiers annexes
 def llms():
     svc = "\n".join(f"- [{s['name']}]({DOMAIN}{s['slug']}.html) : {s['short']}" for s in SERVICES)
-    towns = ", ".join(f"{t['n']} ({t['cp']}, {kmf(t['km'])} km)" for t in TOWNS)
+    towns = "\n".join((f"- [{t['n']} ({t['cp']})]({DOMAIN}{t['url']}) : {kmf(t['km'])} km {t['dir']}" if t["page"] else f"- {t['n']} ({t['cp']}) : {kmf(t['km'])} km {t['dir']}") for t in TOWNS)
     faq = "\n".join(f"- **{q}** {a}" for q, a in HOME_FAQ)
     return f"""# {NAME} : dépanneur à Ris-Orangis (91)
 
@@ -755,6 +786,8 @@ def llms():
 
 ## Questions fréquentes
 {faq}
+
+Dernière mise à jour : {TODAY}
 """
 
 def sitemap(paths):
@@ -769,6 +802,8 @@ if __name__ == "__main__":
     for p, c in out.items(): (ROOT / p).write_text(c, encoding="utf-8")
     paths = [("index.html", "1.0")] + [(s["slug"] + ".html", "0.9") for s in SERVICES] + [("zone-intervention.html", "0.8")] + [(t["url"], "0.7") for t in TOWNS if t["page"]] + [("mentions-legales.html", "0.2")]
     (ROOT / "sitemap.xml").write_text(sitemap(paths), encoding="utf-8")
-    (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {DOMAIN}sitemap.xml\n", encoding="utf-8")
+    bots = ["Googlebot", "Bingbot", "OAI-SearchBot", "ChatGPT-User", "GPTBot", "PerplexityBot", "Perplexity-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "Google-Extended", "Applebot", "Applebot-Extended"]
+    robots = "".join(f"User-agent: {b}\n" for b in bots) + "Allow: /\n\nUser-agent: *\nAllow: /\n\n" + f"Sitemap: {DOMAIN}sitemap.xml\n"
+    (ROOT / "robots.txt").write_text(robots, encoding="utf-8")
     (ROOT / "llms.txt").write_text(llms(), encoding="utf-8")
     print(f"{len(out)} pages, {len(TOWNS)} communes")
