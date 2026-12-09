@@ -7,7 +7,8 @@ DOMAIN = "https://grizzlydepannage.com/"
 NAME = "Grizzly Dépannage"
 TEL, TEL_E164, TEL_HREF = "06 07 94 57 98", "+33607945798", "tel:+33607945798"
 EMAIL = "grizzlydepannage@gmail.com"
-STREET, CP, CITY = "38 rue Pierre Brossolette", "91130", "Ris-Orangis"
+STREET, ADDR_CP, ADDR_CITY = "10 place de Troisdorf", "91000", "Évry-Courcouronnes"  # adresse postale
+CP, CITY = "91130", "Ris-Orangis"  # base d'intervention (SEO, carte, distances)
 LAT0, LON0 = 48.6536, 2.4137
 VHU_PR = "PR 9100012D"  # agrément du centre VHU partenaire
 LABEL_IMG = "assets/img/labels/ministere-transition-ecologique.webp"
@@ -304,7 +305,7 @@ def footer():
     <ul class="meta">
      <li>{ic("phone")}<a class="num" href="{TEL_HREF}">{TEL}</a></li>
      <li>{ic("mail")}<a href="mailto:{EMAIL}">{EMAIL}</a></li>
-     <li>{ic("pin")}<span>{STREET}, <span class=num>{CP} {CITY}</span></span></li>
+     <li>{ic("pin")}<span>{STREET}, <span class=num>{ADDR_CP} {ADDR_CITY}</span></span></li>
     </ul>
    </div>
    <div><h4>Services</h4><ul>{svc}</ul></div>
@@ -339,7 +340,7 @@ def business_ld():
      "name": NAME, "url": DOMAIN, "telephone": TEL_E164, "email": EMAIL,
      "image": DOMAIN + "og-image.jpg", "logo": DOMAIN + "favicon-512.png",
      "description": "Épaviste et dépanneur à Ris-Orangis (91) : enlèvement d’épave gratuit en partenariat avec un centre VHU agréé (PR 9100012D), dépannage automobile, remorquage, assistance routière, transport de véhicule et sortie de fourrière, 24h/24 et 7j/7 dans un rayon de 25 km.",
-     "address": {"@type": "PostalAddress", "streetAddress": STREET, "addressLocality": CITY, "postalCode": CP, "addressRegion": "Île-de-France", "addressCountry": "FR"},
+     "address": {"@type": "PostalAddress", "streetAddress": STREET, "addressLocality": ADDR_CITY, "postalCode": ADDR_CP, "addressRegion": "Île-de-France", "addressCountry": "FR"},
      "geo": {"@type": "GeoCoordinates", "latitude": LAT0, "longitude": LON0},
      "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "00:00", "closes": "23:59"}],
      "areaServed": [{"@type": "GeoCircle", "geoMidpoint": {"@type": "GeoCoordinates", "latitude": LAT0, "longitude": LON0}, "geoRadius": "25000"}] + [{"@type": "City", "name": CITY}] + [{"@type": "City", "name": t["n"]} for t in TOWNS],
@@ -537,7 +538,7 @@ def home():
    <ul class="meta">
     <li>{ic("sms")}<span>Par SMS : <a class="num" href="sms:{TEL_E164}">{TEL}</a></span></li>
     <li>{ic("mail")}<a href="mailto:{EMAIL}">{EMAIL}</a></li>
-    <li>{ic("pin")}<span>{STREET}, <span class=num>{CP} {CITY}</span></span></li>
+    <li>{ic("pin")}<span>{STREET}, <span class=num>{ADDR_CP} {ADDR_CITY}</span></span></li>
     <li>{ic("clock")}<span>24h/24, 7j/7, jours fériés compris</span></li>
    </ul>
   </div>
@@ -734,7 +735,7 @@ def legal_page():
 <section class="phero"><div class="wrap"><ol class="crumbs"><li><a href="./">Accueil</a></li><li aria-current="page">Mentions légales</li></ol><h1 class="h-l">Mentions légales</h1></div></section>
 <section class="sec"><div class="wrap prose">
 <h2>Éditeur du site</h2>
-<p>{NAME}<br>{STREET}, {CP} {CITY}<br>Téléphone : {TEL} · Courriel : {EMAIL}<br>Forme juridique : {T}<br>SIRET : {T}<br>Numéro de TVA : {T}<br>Directeur de la publication : {T}</p>
+<p>{NAME}<br>{STREET}, {ADDR_CP} {ADDR_CITY}<br>Téléphone : {TEL} · Courriel : {EMAIL}<br>Forme juridique : {T}<br>SIRET : {T}<br>Numéro de TVA : {T}<br>Directeur de la publication : {T}</p>
 <h2>Assurance professionnelle</h2>
 <p>Assureur et numéro de contrat : {T}</p>
 <h2>Hébergement</h2>
@@ -766,7 +767,7 @@ def llms():
 
 ## Coordonnées
 - Nom : {NAME}
-- Adresse : {STREET}, {CP} {CITY}, France
+- Adresse : {STREET}, {ADDR_CP} {ADDR_CITY}, France
 - Téléphone : {TEL} ({TEL_E164})
 - Courriel : {EMAIL}
 - Site : {DOMAIN}

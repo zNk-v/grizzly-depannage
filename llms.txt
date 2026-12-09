@@ -4,7 +4,7 @@
 
 ## Coordonnées
 - Nom : Grizzly Dépannage
-- Adresse : 38 rue Pierre Brossolette, 91130 Ris-Orangis, France
+- Adresse : 10 place de Troisdorf, 91000 Évry-Courcouronnes, France
 - Téléphone : 06 07 94 57 98 (+33607945798)
 - Courriel : grizzlydepannage@gmail.com
 - Site : https://grizzlydepannage.com/
@@ -71,4 +71,4 @@
 - **Intervenez-vous sur l’autoroute A6 ?** Non. Sur autoroute, seul le dépanneur agréé du secteur peut intervenir : appelez depuis une borne orange ou le 112. Une fois le véhicule sorti de l’autoroute, on le transporte jusqu’à votre garage.
 - **Mon assurance peut-elle prendre en charge le dépannage ?** Souvent, oui. Si votre contrat inclut une assistance, appelez-la d’abord car certains contrats imposent leur dépanneur. Sinon, on vous remet une facture détaillée à transmettre à votre assureur.
 
-Dernière mise à jour : 2026-12-03
+Dernière mise à jour : 2026-12-09
